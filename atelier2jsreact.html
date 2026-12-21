@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></head>
+<body>
+    <div class="big_container">
+        <h1>Jeu pierre, papier, ciseaux</h1>
+        <div class="div1">
+            <span class="span1"><i class="fa-solid fa-user"></i></span>
+            <h1>VS</h1>
+            <span class="span1"><i class="fa-solid fa-robot"></i></span>
+        </div>
+        <div class="div2">
+            <span class="span2" id="id1">YOU : 0</span>
+            <span class="span2" id="id2">0 : ROBOT</span>
+        </div>
+    </div>
+    <div class="choices">
+        <button class="btn" id="rock" onclick="func_choices(this)"><i class="fa-solid fa-hand-back-fist"></i></button>
+        <button class="btn" id="paper" onclick="func_choices(this)"><i class="fa-solid fa-hand"></i> </button>
+        <button class="btn" id="scissors" onclick="func_choices(this)"><i class="fa-solid fa-hand-scissors"></i></button>
+    </div>
+    <p></p>
+</body>
+
+</html>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #e8edf5;
+  background: linear-gradient(145deg, #0f172a, #1e1b4b 60%, #0f766e);
+}
+
+.big_container {
+  width: min(100%, 480px);
+  padding: 28px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.big_container > h1 {
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.div1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 24px;
+}
+
+.div1 h1 {
+  font-size: 1.6rem;
+  color: #fbbf24;
+}
+
+.span1 {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  border-radius: 50%;
+}
+
+.span1:first-child { background: #22c55e33; color: #4ade80; border: 2px solid #4ade80; }
+.span1:last-child  { background: #f9731633; color: #fb923c; border: 2px solid #fb923c; }
+
+.div2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.span2 {
+  flex: 1;
+  padding: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+#id1 { color: #4ade80; }
+#id2 { color: #fb923c; }
+
+.choices {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  width: 90px;
+  height: 90px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #1e1b4b;
+  background: #fff;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 8px 0 #a5b4fc;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: #fef3c7;
+  box-shadow: 0 12px 0 #fbbf24;
+}
+
+.btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #a5b4fc;
+}
+
+p {
+  min-height: 3rem;
+  max-width: 480px;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+p:empty { visibility: hidden; }
+
+</style>
+<script>
+    let choices_list = ["paper", "rock", "scissors"]
+    let my_counter=0
+    let ai_counter=0
+    function func_choices(btn){
+        var index= Math.floor(Math.random()*choices_list.length)
+        var my_choice=btn.id
+        var ai_choice=choices_list[index]
+        if(my_choice==ai_choice){
+            my_counter+=0
+            ai_counter+=0
+        }
+        else if((my_choice=="paper" && ai_choice=="scissors")||(my_choice=="rock" && ai_choice=="paper")|| (my_choice =="scissors" && ai_choice=="rock")){
+            ai_counter++
+        }
+        else if((my_choice=="scissors" && ai_choice=="paper") || (my_choice=="paper" && ai_choice=="rock") || (my_choice=="rock" && ai_choice=="scissors")){
+            my_counter++
+        }
+        document.getElementById("id1").textContent="YOU : "+my_counter
+        document.getElementById("id2").textContent=ai_counter+" : ROBOT"
+        document.getElementsByTagName("p")[0].textContent="your choice is "+ my_choice + " and AI choice is "+ ai_choice
+    }
+</script>
+</body>
+</html>

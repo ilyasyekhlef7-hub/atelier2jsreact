@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Qur'ān Al-Karīm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --noir: #0a0a0a;
+  --noir-2: #141210;
+  --noir-3: #1d1a15;
+  --or: #d4af37;
+  --or-clair: #f1d98a;
+  --or-sombre: #8c6d1f;
+  --texte: #efe7d2;
+  --discret: #a39a82;
+  --font-arabe: "Amiri", "Traditional Arabic", serif;
+  --font-titre: "Cormorant Garamond", Georgia, serif;
+  --font-texte: "Inter", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-texte);
+  color: var(--texte);
+  background-color: var(--noir);
+  /* motif géométrique islamique discret (étoile à 8 branches) */
+  background-image:
+    radial-gradient(ellipse at top, #d4af3724, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M40 6l8 14 14-8-2 16 16 2-8 14 8 14-16 2 2 16-14-8-8 14-8-14-14 8 2-16-16-2 8-14-8-14 16-2-2-16 14 8z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ===== En-tête ===== */
+header {
+  text-align: center;
+  padding: 40px max(16px, env(safe-area-inset-left, 0px)) 28px;
+  border-bottom: 1px solid var(--or-sombre);
+  background: linear-gradient(#000000cc, #0a0a0a00);
+}
+.bismillah {
+  margin: 0 0 6px;
+  font: 400 clamp(1.6rem, 5vw, 2.4rem)/1.6 var(--font-arabe);
+  color: var(--or);
+}
+h1 {
+  margin: 0;
+  font: 600 clamp(2rem, 7vw, 3.4rem)/1.1 var(--font-titre);
+  letter-spacing: .04em;
+  background: linear-gradient(180deg, var(--or-clair), var(--or) 55%, var(--or-sombre));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+.ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px auto 24px; max-width: 320px; color: var(--or); }
+.ornament span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--or), transparent); }
+
+/* ===== Barre d'outils ===== */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; margin: 0 auto; }
+select, input, button {
+  font: inherit;
+  color: var(--texte);
+  background: var(--noir-3);
+  border: 1px solid var(--or-sombre);
+  border-radius: 10px;
+  padding: 11px 16px;
+  min-width: 0;
+}
+input { flex: 1 1 240px; }
+input::placeholder { color: var(--discret); }
+select { flex: 0 1 220px; cursor: pointer; }
+select:focus, input:focus, button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+button {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--noir);
+  border-color: var(--or);
+  background: linear-gradient(180deg, var(--or-clair), var(--or));
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px #d4af3744; filter: brightness(1.05); }
+button:active { transform: translateY(0); }
+
+/* ===== Sourate mise en avant ===== */
+#highlight:not(:empty) {
+  width: min(900px, calc(100% - 32px));
+  margin: 28px auto 0;
+  padding: 22px;
+  text-align: center;
+  border: 1px solid var(--or);
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--noir-3), var(--noir));
+  box-shadow: 0 0 0 4px var(--noir), 0 0 0 5px var(--or-sombre), 0 18px 40px #000;
+}
+#highlight h2, #highlight h3 { margin: 0 0 8px; font-family: var(--font-titre); font-size: 1.8rem; color: var(--or-clair); }
+
+/* ===== Messages ===== */
+#statusMessage { text-align: center; color: var(--or-clair); margin: 18px 16px 0; min-height: 1.4em; }
+#trackCount { text-align: center; color: var(--discret); font-size: .9rem; margin: 6px 16px 18px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ===== Liste des sourates ===== */
+#tracksContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px)) 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+#tracksContainer > * {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #d4af3744;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--noir-3), var(--noir-2));
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+#tracksContainer > *:hover { transform: translateY(-4px); border-color: var(--or); box-shadow: 0 10px 28px #d4af3722; }
+#tracksContainer h2, #tracksContainer h3, #tracksContainer h4 { margin: 0 0 6px; font: 600 1.35rem var(--font-titre); color: var(--or-clair); }
+#tracksContainer p { margin: 4px 0; color: var(--discret); font-size: .92rem; }
+#tracksContainer .arabic, #tracksContainer [lang="ar"] { font-family: var(--font-arabe); font-size: 1.7rem; color: var(--or); direction: rtl; }
+#tracksContainer audio { width: 100%; margin-top: 12px; accent-color: var(--or); filter: sepia(.6) saturate(1.4); }
+#tracksContainer button { margin-top: 10px; padding: 8px 14px; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <h1>Al-Qur'ān Al-Karīm</h1>
+    <div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+    <div class="toolbar">
+      <select id="reciterSelect" aria-label="Choisir un récitateur"></select>
+      <input id="searchInput" type="search" placeholder="Rechercher une sourate..." aria-label="Rechercher une sourate">
+      <button id="sortBtn" type="button">Trier par versets</button>
+      <button id="randomBtn" type="button">Surprends-moi</button>
+    </div>
+  </header>
+
+  <section id="highlight"></section>
+  <p id="statusMessage" role="status"></p>
+  <p id="trackCount"></p>
+  <main id="tracksContainer"></main>
+
+  <script src="quran.js" defer></script>
+</body>
+</html>
